@@ -110,4 +110,15 @@ Contributions are welcome! If you have suggestions, improvements, or bug fixes:
 4. Push to your branch (`git push origin feature-branch`).
 5. Open a pull request.
 
+<!-- canonical-academic-profile-start -->
+---
 
+### Author & Canonical Academic Reference
+
+Accompanying code for Duong et al., *From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy*, **J. Appl. Clin. Med. Phys.** 26, e70414 (2025), DOI: [`10.1002/acm2.70414`](https://doi.org/10.1002/acm2.70414) · [Interactive Lab 05](https://thanhtaiduong.com/research/#lab-cbct).
+
+- **Author:** Thanh-Tai Duong, Ph.D. (Thanh Tai Duong · TS. Dương Thanh Tài)
+- **Official Website:** [https://thanhtaiduong.com/](https://thanhtaiduong.com/)
+- **Publications (69 Records):** [https://thanhtaiduong.com/publications/](https://thanhtaiduong.com/publications/)
+- **ORCID:** [0000-0001-7276-8105](https://orcid.org/0000-0001-7276-8105) · **Google Scholar:** [Profile](https://scholar.google.com/citations?hl=en&user=D_fwrx4AAAAJ) · **Web of Science:** [U-9445-2018](https://www.webofscience.com/wos/author/record/U-9445-2018)
+<!-- canonical-academic-profile-end -->
