@@ -1,0 +1,40 @@
+{
+  "title": "CBCT_Imaging_Analysis: Stratified NTCP and EAR Modeling to Personalize Daily MV-CBCT Imaging Dose in Radiotherapy",
+  "description": "Open-source Python framework for evaluating Normal Tissue Complication Probability (NTCP) and Excess Absolute Risk (EAR) from daily cone-beam CT imaging dose in radiotherapy. Official companion software to Duong et al., Journal of Applied Clinical Medical Physics (2025), DOI: 10.1002/acm2.70414. Author portfolio & documentation: https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Duong, Thanh-Tai",
+      "affiliation": "Abben Cancer Center, Spencer Hospital (Jaeger Corporation), Iowa, USA; Robarts Research Institute, Western University, London, Canada; Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam",
+      "orcid": "0000-0001-7276-8105"
+    }
+  ],
+  "keywords": [
+    "Medical Physics",
+    "Radiotherapy",
+    "CBCT",
+    "NTCP",
+    "Adaptive Radiotherapy",
+    "Radiation Dosimetry",
+    "Python"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1002/acm2.70414",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://thanhtaiduong.com/",
+      "relation": "isCompiledBy",
+      "scheme": "url"
+    }
+  ],
+  "access_right": "open",
+  "license": "mit"
+}
