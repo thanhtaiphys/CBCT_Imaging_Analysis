@@ -4,13 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib
 import numpy as np
 import pandas as pd
 
-matplotlib.use("Agg")
-
 from cbct_imaging_analysis.cli import run_synthetic_demo
+from cbct_imaging_analysis.config import get_site_config
+from cbct_imaging_analysis.models import compute_ear_dataframe
 from cbct_imaging_analysis.statistics import (
     assign_age_group,
     calculate_age_group_summary,
@@ -52,6 +51,17 @@ def test_paired_stats_and_ear_summaries() -> None:
 
     age_sum = calculate_age_group_summary(df, ["Lung_IPSI"])
     assert ">60" not in set(age_sum["Age_Group"].astype(str))
+
+
+def test_empty_dataframe_edge_cases() -> None:
+    empty = pd.DataFrame()
+    cfg = get_site_config("pelvis")
+    ear_empty = compute_ear_dataframe(empty, cfg)
+    assert ear_empty.empty
+    assert {"RED", "OED", "mu", "EAR"}.issubset(ear_empty.columns)
+    assert calculate_paired_protocol_stats(empty).empty
+    assert calculate_ear_summary(empty, ["Bladder"]).empty
+    assert calculate_age_group_summary(empty, ["Bladder"]).empty
 
 
 def test_synthetic_demo_end_to_end_outputs_and_plots(tmp_path: Path) -> None:

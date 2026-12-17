@@ -99,7 +99,11 @@ def extract_patient_record(
     if not struct_file:
         return None
 
-    ds = pydicom.dcmread(str(pdir / struct_file), stop_before_pixels=True)
+    try:
+        ds = pydicom.dcmread(str(pdir / struct_file), stop_before_pixels=True)
+    except Exception as exc:
+        logger.warning("Failed reading RTSTRUCT for patient %s (%s): %s", patient_id, struct_file, exc)
+        return None
     birth_date_str = str(ds.get("PatientBirthDate", "") or "")
     study_date_str = str(ds.get("StudyDate", "") or "")
     sex = str(ds.get("PatientSex", "") or "")
@@ -166,7 +170,20 @@ def extract_cohort_patient_info(
             )
             if rec is not None:
                 records.append(rec)
-    return pd.DataFrame(records)
+    base_cols = [
+        "Cancer_Type",
+        "Patient_ID",
+        "Sex",
+        "Age_at_Treatment",
+        "Has_CBCT_5MU",
+        "Has_CBCT_10MU",
+        "Total_Dose_Gy",
+        "Num_Fractions",
+        "Fraction_Dose_Gy",
+    ]
+    if not deidentify:
+        base_cols.extend(["BirthDate", "StudyDate"])
+    return pd.DataFrame(records, columns=base_cols) if not records else pd.DataFrame(records)
 
 
 def process_site_dicom_cohort(
@@ -196,12 +213,20 @@ def process_site_dicom_cohort(
             logger.warning("Skipping %s: missing RS, CBCT5, or CBCT10 DICOM file.", patient_id)
             continue
 
-        rtstruct = dicomparser.DicomParser(str(pat_dir / struct_file))
-        structures = rtstruct.GetStructures()
-        roi_name_to_id = {info["name"]: rid for rid, info in structures.items()}
+        try:
+            rtstruct = dicomparser.DicomParser(str(pat_dir / struct_file))
+            structures = rtstruct.GetStructures()
+            roi_name_to_id = {info["name"]: rid for rid, info in structures.items()}
+        except Exception as exc:
+            logger.warning("Skipping patient %s due to RTSTRUCT parse error: %s", patient_id, exc)
+            continue
 
         for plan_type, dose_file in (("5MU", dose_5), ("10MU", dose_10)):
-            rtdose = dicomparser.DicomParser(str(pat_dir / dose_file))
+            try:
+                rtdose = dicomparser.DicomParser(str(pat_dir / dose_file))
+            except Exception as exc:
+                logger.warning("Skipping %s %s due to RTDOSE parse error: %s", patient_id, plan_type, exc)
+                continue
 
             for canonical_roi in site_config.roi_names:
                 roi_id = None
@@ -213,7 +238,11 @@ def process_site_dicom_cohort(
                     logger.info("ROI '%s' not found in patient %s.", canonical_roi, patient_id)
                     continue
 
-                dvh = dvhcalc.get_dvh(rtstruct.ds, rtdose.ds, roi_id)
+                try:
+                    dvh = dvhcalc.get_dvh(rtstruct.ds, rtdose.ds, roi_id)
+                except Exception as exc:
+                    logger.warning("DVH computation error for %s (%s, %s): %s", patient_id, plan_type, canonical_roi, exc)
+                    continue
                 if dvh is None or len(dvh.bins) == 0:
                     continue
 
@@ -248,4 +277,5 @@ def process_site_dicom_cohort(
                         "NTCP": round(float(ntcp), 6),
                     }
                 )
-    return pd.DataFrame(records)
+    ntcp_cols = ["PatientID", "Plan", "ROI", "Min Dose", "Mean Dose", "Max Dose", "NTCP"]
+    return pd.DataFrame(records, columns=ntcp_cols) if not records else pd.DataFrame(records)

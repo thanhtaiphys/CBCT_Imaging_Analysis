@@ -72,9 +72,11 @@ def test_lkb_standard_geud_serial_vs_parallel_behavior_and_overflow_safety() -> 
     assert ntcp_serial == pytest.approx(0.5, abs=1e-6)
 
 
-def test_lkb_empty_and_zero_counts_return_zero() -> None:
+def test_lkb_empty_zero_and_negative_counts() -> None:
     assert compute_ntcp_lkb([1.0, 2.0], [0.0, 0.0], d50=24.5, m=0.35, n=0.87) == 0.0
     assert compute_ntcp_lkb([], [], d50=24.5, m=0.35, n=0.87) == 0.0
+    with pytest.raises(ValueError, match="non-negative"):
+        compute_ntcp_lkb([1.0, 2.0], [-1.0, 5.0], d50=24.5, m=0.35, n=0.87)
 
 
 def test_schneider_ear_analytical_and_pelvis_alias_resolution() -> None:

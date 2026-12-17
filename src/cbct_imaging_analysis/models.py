@@ -85,6 +85,8 @@ def compute_ntcp_lkb(
         raise ValueError("d50, m, and n must be strictly positive")
 
     counts_arr = np.asarray(counts, dtype=np.float64)
+    if np.any(counts_arr < 0):
+        raise ValueError("counts must be non-negative")
     total_counts = float(np.sum(counts_arr))
     if counts_arr.size == 0 or total_counts <= 0.0:
         return 0.0
@@ -185,6 +187,10 @@ def compute_ear_dataframe(
     """
     params = {**EAR_PARAMS_DEFAULT, **(model_params or {})}
     out = df.copy()
+    if out.empty:
+        for col in ("RED", "OED", "mu", "EAR"):
+            out[col] = pd.Series(dtype=float)
+        return out
 
     roi_series = out[roi_col].astype(str)
     if normalize_roi_aliases and site_config.ear_roi_aliases:

@@ -90,9 +90,12 @@ def calculate_paired_protocol_stats(
 
 def calculate_ear_summary(df: pd.DataFrame, valid_rois: list[str] | tuple[str, ...]) -> pd.DataFrame:
     """Compute Mean, SD, Count, Median, Q1, Q3, and IQR for EAR per ROI and protocol."""
+    cols = ["ROI", "Plan", "mean", "std", "count", "median", "Q1", "Q3", "IQR"]
+    if df.empty or "ROI" not in df.columns or "EAR" not in df.columns:
+        return pd.DataFrame(columns=cols)
     filtered = df[df["ROI"].isin(valid_rois)].dropna(subset=["EAR"])
     if filtered.empty:
-        return pd.DataFrame(columns=["ROI", "Plan", "mean", "std", "count", "median", "Q1", "Q3", "IQR"])
+        return pd.DataFrame(columns=cols)
 
     summary = (
         filtered.groupby(["ROI", "Plan"], sort=True)["EAR"]
@@ -114,11 +117,14 @@ def calculate_age_group_summary(
     df: pd.DataFrame, valid_rois: list[str] | tuple[str, ...]
 ) -> pd.DataFrame:
     """Compute age-stratified (<40, 40-60, >60) EAR statistics per ROI and protocol."""
+    cols = ["Age_Group", "ROI", "Plan", "mean", "std", "median", "count"]
+    if df.empty or "Age_at_Treatment" not in df.columns or "ROI" not in df.columns or "EAR" not in df.columns:
+        return pd.DataFrame(columns=cols)
     work = df.copy()
     work["Age_Group"] = work["Age_at_Treatment"].apply(assign_age_group)
     filtered = work[work["ROI"].isin(valid_rois)].dropna(subset=["EAR", "Age_Group"])
     if filtered.empty:
-        return pd.DataFrame(columns=["Age_Group", "ROI", "Plan", "mean", "std", "median", "count"])
+        return pd.DataFrame(columns=cols)
 
     age_order = ["<40", "40-60", ">60"]
     filtered["Age_Group"] = pd.Categorical(filtered["Age_Group"], categories=age_order, ordered=True)

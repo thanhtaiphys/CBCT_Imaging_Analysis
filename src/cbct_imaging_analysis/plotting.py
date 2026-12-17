@@ -58,9 +58,12 @@ def plot_protocol_boxplot(
     dpi: int = 300,
 ) -> Path:
     """Create a publication-ready grouped boxplot comparing 5 MU and 10 MU protocols."""
-    plot_df = data.dropna(subset=[y_variable]).copy()
-    if log_scale:
-        plot_df = plot_df[plot_df[y_variable] > 0]
+    if data.empty or y_variable not in data.columns or "ROI" not in data.columns or "Plan" not in data.columns:
+        plot_df = pd.DataFrame(columns=["ROI", "Plan", y_variable])
+    else:
+        plot_df = data.dropna(subset=[y_variable]).copy()
+        if log_scale:
+            plot_df = plot_df[plot_df[y_variable] > 0]
 
     fig, ax = plt.subplots(figsize=figsize)
     rois = list(dict.fromkeys(plot_df["ROI"].tolist()))

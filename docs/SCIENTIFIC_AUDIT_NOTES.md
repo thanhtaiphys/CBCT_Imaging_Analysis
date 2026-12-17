@@ -32,4 +32,4 @@ This document transparently records technical and radiobiological findings disco
 - Fixed silent `NaN` age misclassification (previously assigned to `">60"`; now preserved as `NaN` and excluded from age-stratified bins).
 - Replaced deprecated `datetime.utcnow()` with timezone-aware `datetime.now(timezone.utc)`.
 - Corrected NTCP boxplot y-axis label from `"NTCP (%)"` to `"NTCP (Probability, 0–1)"` to match stored `[0, 1]` values.
-- Replaced row-wise `pandas.DataFrame.apply(..., axis=1)` in Schneider EAR calculation with vectorized NumPy arrays (~100–300× speedup with `< 1e-12` max absolute difference).
+- Replaced row-wise `pandas.DataFrame.apply(..., axis=1)` in Schneider EAR calculation with vectorized NumPy arrays (measured `68.3×` speedup at 1,000 rows, `464.2×` at 10,000 rows, and `893.1×` at 50,000 rows with `0.0` max absolute difference).

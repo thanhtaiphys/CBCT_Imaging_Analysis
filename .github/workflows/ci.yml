@@ -36,6 +36,8 @@ jobs:
         run: ruff check src tests benchmarks examples
 
       - name: Run unit, regression, and HIPAA privacy test suite
+        env:
+          MPLBACKEND: Agg
         run: pytest --cov=cbct_imaging_analysis --cov-report=term-missing
 
       - name: Smoke-test zero-PHI synthetic demo CLI

@@ -51,6 +51,7 @@ preferred-citation:
   journal: "Journal of Applied Clinical Medical Physics"
   volume: 26
   issue: 12
-  pages: "e70414"
+  start: "e70414"
+  pages: 13
   year: 2025
   doi: "10.1002/acm2.70414"
