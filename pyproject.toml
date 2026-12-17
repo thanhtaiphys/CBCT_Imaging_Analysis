@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cbct-imaging-analysis"
+version = "2.0.0"
+description = "Stratified NTCP and Secondary Cancer Risk (EAR) modeling framework for daily MV-CBCT imaging dose in radiotherapy"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Thanh-Tai Duong, Ph.D.", email = "dttai@ntt.edu.vn" }
+]
+keywords = [
+    "medical-physics",
+    "radiation-oncology",
+    "cbct",
+    "ntcp",
+    "ear",
+    "radiobiology",
+    "dosimetry",
+    "aapm",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+dicom = [
+    "pydicom>=2.4",
+    "dicompyler-core>=0.5.6",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "pydicom>=2.4",
+]
+
+[project.urls]
+Homepage = "https://thanhtaiduong.com/"
+Documentation = "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/"
+Repository = "https://github.com/thanhtaiphys/CBCT_Imaging_Analysis"
+"Research Article (JACMP 2025)" = "https://doi.org/10.1002/acm2.70414"
+"Zenodo Archive" = "https://doi.org/10.5281/zenodo.25294539"
+
+[project.scripts]
+cbct-analysis = "cbct_imaging_analysis.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]

@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite both the software archive and the accompanying JACMP 2025 article."
+type: software
+title: "CBCT_Imaging_Analysis: Stratified NTCP and EAR Modeling for Daily MV-CBCT in Radiotherapy"
+version: "2.0.0"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/thanhtaiphys/CBCT_Imaging_Analysis"
+url: "https://thanhtaiduong.com/research/ai-adaptive-radiotherapy-physics/"
+doi: "10.5281/zenodo.25294539"
+authors:
+  - family-names: Duong
+    given-names: Thanh-Tai
+    orcid: "https://orcid.org/0000-0001-7276-8105"
+    affiliation: "Abben Cancer Center, Spencer Hospital (Jaeger Corporation), Iowa, USA; Department of Medical Physics, Nguyen Tat Thanh University, Ho Chi Minh City, Vietnam"
+    email: "dttai@ntt.edu.vn"
+keywords:
+  - medical-physics
+  - radiation-oncology
+  - mv-cbct
+  - ntcp
+  - excess-absolute-risk
+  - radiobiology
+  - lkb-model
+  - schneider-model
+  - adaptive-radiotherapy
+preferred-citation:
+  type: article
+  title: "From standard to stratified: Modeling NTCP and EAR to personalize daily MV-CBCT in radiotherapy"
+  authors:
+    - family-names: Duong
+      given-names: Thanh Tai
+    - family-names: Luong
+      given-names: Tien Phat
+    - family-names: Tran
+      given-names: Trung Kien
+    - family-names: Duong
+      given-names: Tuan Linh
+    - family-names: Nguyen
+      given-names: Ngoc Anh
+    - family-names: Nguyen
+      given-names: Quang Hung
+    - family-names: Sandwall
+      given-names: Peter
+    - family-names: Alaei
+      given-names: Parham
+    - family-names: Bradley
+      given-names: David
+    - family-names: Chow
+      given-names: James C. L.
+  journal: "Journal of Applied Clinical Medical Physics"
+  volume: 26
+  issue: 12
+  pages: "e70414"
+  year: 2025
+  doi: "10.1002/acm2.70414"
