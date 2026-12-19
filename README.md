@@ -1,6 +1,7 @@
 # CBCT_Imaging_Analysis — Stratified NTCP & Secondary Cancer Risk (EAR) Modeling for Daily MV-CBCT
 
 [![PyPI](https://img.shields.io/pypi/v/cbct-imaging-analysis.svg)](https://pypi.org/project/cbct-imaging-analysis/)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/thanhtaiphys/CBCT_Imaging_Analysis/blob/main/notebooks/quickstart_colab.ipynb)
 [![CI](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/thanhtaiphys/CBCT_Imaging_Analysis/actions/workflows/ci.yml)
 [![DOI (JACMP 2025)](https://img.shields.io/badge/JACMP%202025-10.1002%2Facm2.70414-0A66C2)](https://doi.org/10.1002/acm2.70414)
 [![Zenodo Archive](https://img.shields.io/badge/Zenodo%20DOI-10.5281%2Fzenodo.25294539-1682D4)](https://doi.org/10.5281/zenodo.25294539)
